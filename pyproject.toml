@@ -1,0 +1,41 @@
+[project]
+name = "transcript-agent"
+version = "0.1.0"
+description = "Search and retrieve earnings call transcripts"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "lsegkd>=0.1.0",
+    "pymongo>=4.16.0",
+    "python-dotenv>=1.0.0",
+    "pydantic>=2.0.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.34.0",
+    "fastmcp>=2.0.0,<3.0.0",
+    # LLM
+    "langchain>=0.3.0",
+    "langgraph>=0.2.0",
+    "langchain-openai>=0.2.0",
+    "langchain-google-genai>=2.0.0",
+    "langchain-ollama>=0.2.0",
+    # Tracing
+    "mlflow>=2.15.0",
+]
+
+[dependency-groups]
+db = [
+    "pymongo>=4.16.0",
+    "python-dotenv>=1.0.0",
+]
+dev = [
+    "poethepoet>=0.40.0",
+    "ruff>=0.14.14",
+    "ty>=0.0.14",
+]
+
+[project.scripts]
+transcript-api = "transcript_agent.api.app:main"
+transcript-mcp = "transcript_agent.mcp.server:main"
+
+[tool.uv]
+package = true
